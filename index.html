@@ -196,7 +196,8 @@
   .dots span.active{background:var(--sky-deep);width:22px;border-radius:4px;}
 
   /* ---------- pricing ---------- */
-  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  @media(max-width:1100px){.price-grid{grid-template-columns:1fr 1fr;}}
   .price-card{
     border:1px solid var(--line);border-radius:24px;padding:40px 36px;background:#fff;
     position:relative;transition:transform .3s, box-shadow .3s;
@@ -440,10 +441,22 @@
     <div class="wrap">
       <div class="section-head reveal">
         <p class="eyebrow">Услуги и цены</p>
-        <h2>Два формата — один разумный прайс</h2>
-        <p>Выбирайте формат под задачу: короткий продающий экран или сайт с несколькими блоками о вас и услугах.</p>
+        <h2>Три услуги — один разумный прайс</h2>
+        <p>Выбирайте формат под задачу: дизайн-макет, короткий продающий экран или сайт с несколькими блоками о вас и услугах.</p>
       </div>
       <div class="price-grid">
+        <div class="price-card reveal">
+          <span class="badge">Дизайн</span>
+          <h3>Разработка дизайна</h3>
+          <div class="price">5 000 ₽ <small>2 варианта</small></div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="#0EA5E9" stroke-width="1.6"/><path d="M7 12l3 3 7-7" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Разрабатываем два варианта дизайна на выбор</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="#0EA5E9" stroke-width="1.6"/><path d="M7 12l3 3 7-7" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Учитываем стиль и цвета вашего бизнеса</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="#0EA5E9" stroke-width="1.6"/><path d="M7 12l3 3 7-7" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Согласовываем правки до начала вёрстки</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="#0EA5E9" stroke-width="1.6"/><path d="M7 12l3 3 7-7" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Готовый макет — основа для лендинга или визитки</li>
+          </ul>
+          <a href="https://t.me/lucky_13666" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;">Заказать дизайн</a>
+        </div>
         <div class="price-card reveal">
           <span class="badge">Landing</span>
           <h3>Одностраничный сайт</h3>
