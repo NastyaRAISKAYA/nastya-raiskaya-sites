@@ -141,6 +141,11 @@
   .frame img{width:100%;display:block;}
   .hero-visual .frame2{position:absolute;width:62%;left:-9%;bottom:-13%;transform:rotate(-6deg);box-shadow:0 30px 60px -24px rgba(11,11,15,.5);}
 
+  /* ---------- full-bleed showcase ---------- */
+  .showcase{padding:0;overflow:hidden;line-height:0;}
+  .showcase img{width:100%;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);}
+  .showcase:hover img{transform:scale(1.015);}
+
   /* ---------- section shells ---------- */
   section{padding:104px 0;}
   .section-head{max-width:640px;margin-bottom:56px;}
@@ -364,6 +369,10 @@
       </div>
       <div class="hero-visual reveal in" aria-hidden="true"></div>
     </div>
+  </section>
+
+  <section class="showcase">
+    <img class="reveal" src="showcase.jpg" alt="Дизайн, который выделяет вас среди конкурентов">
   </section>
 
   <section id="portfolio">
