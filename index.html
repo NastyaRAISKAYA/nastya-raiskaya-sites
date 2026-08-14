@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Настя Райская — сайты под ключ за 1–3 дня</title>
+<meta name="description" content="Одностраничные сайты и сайты-визитки под ключ. Дизайн, тексты, адаптация — от идеи до запуска за 1–3 дня. Цена от 10 000 ₽.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230b0b0f'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='%2335c5ff' font-family='Arial' font-weight='800'%3ENR%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#0b0b0f;
+    --ink-soft:#38383f;
+    --muted:#6c6c76;
+    --line:#e7e6e2;
+    --bg:#ffffff;
+    --cream:#f6f4ee;
+    --sky:#35c5ff;
+    --sky-deep:#0ea5e9;
+    --sky-ink:#062a36;
+    --radius:18px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  .eyebrow{
+    font-family:Georgia,'Times New Roman',serif;
+    font-style:italic;
+    letter-spacing:.04em;
+    color:var(--sky-deep);
+    font-size:15px;
+    margin:0 0 14px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--sky-deep);display:inline-block;}
+  h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.01em;}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:16px 30px;border-radius:999px;font-weight:700;font-size:15px;
+    letter-spacing:.02em;cursor:pointer;border:1.5px solid transparent;
+    transition:transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{background:var(--sky);color:var(--sky-ink);box-shadow:0 10px 30px -10px rgba(53,197,255,.7);}
+  .btn-primary:hover{background:var(--sky-deep);transform:translateY(-2px);box-shadow:0 14px 34px -8px rgba(14,165,233,.65);}
+  .btn-outline{border-color:var(--ink);color:var(--ink);background:transparent;}
+  .btn-outline:hover{background:var(--ink);color:#fff;transform:translateY(-2px);}
+  .btn-outline-light{border-color:rgba(255,255,255,.35);color:#fff;}
+  .btn-outline-light:hover{background:#fff;color:var(--ink);transform:translateY(-2px);}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);
+    backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;max-width:var(--maxw);margin:0 auto;}
+  .logo{display:flex;flex-direction:column;line-height:1;gap:4px;}
+  .logo b{font-size:20px;font-weight:800;letter-spacing:.06em;}
+  .logo span{font-family:Georgia,serif;font-style:italic;font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;}
+  nav.links{display:flex;gap:34px;}
+  nav.links a{font-size:14px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-soft);transition:color .2s;}
+  nav.links a:hover{color:var(--sky-deep);}
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;}
+  .burger span{width:24px;height:2px;background:var(--ink);display:block;border-radius:2px;}
+
+  /* ---------- ticker ---------- */
+  .ticker{background:var(--ink);color:var(--sky);overflow:hidden;white-space:nowrap;padding:11px 0;position:relative;border-bottom:1px solid #000;}
+  .ticker-track{display:inline-flex;animation:tick 26s linear infinite;}
+  .ticker-track span{padding:0 26px;font-size:13px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;display:inline-flex;align-items:center;gap:26px;}
+  @keyframes tick{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;padding:96px 0 84px;overflow:hidden;background:
+      radial-gradient(ellipse 60% 50% at 82% 8%, rgba(53,197,255,.16), transparent 60%),
+      #fff;}
+  .shape{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none;}
+  .shape-hex{
+    width:120px;height:104px;border:2px solid rgba(53,197,255,.55);border-radius:26px;
+    clip-path:polygon(25% 3%,75% 3%,100% 50%,75% 97%,25% 97%,0% 50%);
+    filter:none;background:transparent;
+  }
+  .s1{top:8%;right:6%;animation:float1 9s ease-in-out infinite;}
+  .s2{top:52%;right:16%;width:64px;height:56px;animation:float2 7s ease-in-out infinite;}
+  .s3{top:16%;right:26%;width:40px;height:35px;border-color:rgba(11,11,15,.18);animation:float3 11s ease-in-out infinite;}
+  .blob{width:340px;height:340px;background:radial-gradient(circle at 30% 30%, rgba(53,197,255,.5), rgba(53,197,255,0) 70%);top:-60px;right:-80px;animation:float1 12s ease-in-out infinite;}
+  @keyframes float1{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-22px) rotate(8deg);}}
+  @keyframes float2{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(18px) rotate(-10deg);}}
+  @keyframes float3{0%,100%{transform:translate(0,0) rotate(0deg);}50%{transform:translate(-14px,14px) rotate(14deg);}}
+
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;}
+  .hero h1{font-size:clamp(40px,5.6vw,74px);line-height:.98;text-transform:uppercase;}
+  .hero h1 em{font-style:normal;color:var(--sky-deep);background:linear-gradient(180deg,transparent 62%, rgba(53,197,255,.35) 62%);padding:0 2px;}
+  .hero p.lead{font-size:18px;line-height:1.6;color:var(--ink-soft);max-width:520px;margin:26px 0 34px;}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:30px;}
+  .trust-row{display:flex;gap:26px;flex-wrap:wrap;color:var(--muted);font-size:13.5px;}
+  .trust-row div{display:flex;align-items:center;gap:8px;}
+  .dot-ok{width:7px;height:7px;border-radius:50%;background:var(--sky-deep);flex:none;}
+
+  .hero-visual{position:relative;}
+  .frame{
+    position:relative;border-radius:20px;overflow:hidden;background:#0c0c10;
+    box-shadow:0 40px 70px -30px rgba(11,11,15,.45);
+    transform:rotate(2.2deg);
+  }
+  .frame .bar{display:flex;gap:6px;padding:12px 14px;background:#161619;}
+  .frame .bar i{width:9px;height:9px;border-radius:50%;background:#3a3a40;}
+  .frame img{width:100%;display:block;}
+  .hero-visual .frame2{position:absolute;width:62%;left:-9%;bottom:-13%;transform:rotate(-6deg);box-shadow:0 30px 60px -24px rgba(11,11,15,.5);}
+
+  /* ---------- section shells ---------- */
+  section{padding:104px 0;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(30px,3.6vw,46px);text-transform:uppercase;line-height:1.05;}
+  .section-head p{color:var(--muted);font-size:16.5px;margin-top:16px;line-height:1.6;}
+  .cream{background:var(--cream);}
+
+  /* ---------- portfolio carousel ---------- */
+  .carousel-wrap{position:relative;}
+  .carousel{
+    display:flex;gap:28px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding-bottom:10px;cursor:grab;scrollbar-width:none;
+  }
+  .carousel.dragging{cursor:grabbing;scroll-behavior:auto;user-select:none;}
+  .carousel::-webkit-scrollbar{display:none;}
+  .card{
+    flex:0 0 min(560px,84vw);scroll-snap-align:start;background:#fff;border:1px solid var(--line);
+    border-radius:24px;overflow:hidden;box-shadow:0 24px 50px -34px rgba(11,11,15,.35);
+    transition:transform .4s ease, box-shadow .4s ease;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -28px rgba(11,11,15,.45);}
+  .card .win{background:#111114;padding:10px 14px;display:flex;align-items:center;gap:8px;}
+  .win i{width:9px;height:9px;border-radius:50%;}
+  .win i:nth-child(1){background:#ff5f56;}
+  .win i:nth-child(2){background:#ffbd2e;}
+  .win i:nth-child(3){background:#27c93f;}
+  .win .url{margin-left:10px;background:#1c1c20;color:#7a7a84;font-size:11.5px;padding:5px 12px;border-radius:20px;letter-spacing:.03em;}
+  .shot{position:relative;aspect-ratio:16/10;overflow:hidden;background:#0c0c10;}
+  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;animation:fadeShot 9s ease-in-out infinite;}
+  .shot img:nth-child(1){animation-delay:0s;}
+  .shot img:nth-child(2){animation-delay:0s;animation-name:fadeShot2;}
+  @keyframes fadeShot{0%,42%{opacity:1;}50%,92%{opacity:0;}100%{opacity:1;}}
+  @keyframes fadeShot2{0%,42%{opacity:0;}50%,92%{opacity:1;}100%{opacity:0;}}
+  .card-body{padding:24px 26px 28px;}
+  .card-body .tag{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky-deep);}
+  .card-body h3{font-size:20px;margin-top:8px;text-transform:none;letter-spacing:0;}
+  .card-body p{color:var(--muted);font-size:14.5px;margin-top:8px;line-height:1.55;}
+  .card.cta-card{display:flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;text-align:center;}
+  .card.cta-card .cta-inner{padding:50px 40px;}
+  .card.cta-card h3{color:#fff;font-size:24px;text-transform:uppercase;margin-bottom:12px;}
+  .card.cta-card p{color:rgba(255,255,255,.6);margin-bottom:22px;font-size:14.5px;}
+
+  .carousel-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin:-20px 0 40px;}
+  .arrow{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .25s;}
+  .arrow:hover{background:var(--ink);color:#fff;}
+  .dots{display:flex;gap:8px;justify-content:center;margin-top:26px;}
+  .dots span{width:7px;height:7px;border-radius:50%;background:var(--line);transition:all .3s;}
+  .dots span.active{background:var(--sky-deep);width:22px;border-radius:4px;}
+
+  /* ---------- pricing ---------- */
+  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;}
+  .price-card{
+    border:1px solid var(--line);border-radius:24px;padding:40px 36px;background:#fff;
+    position:relative;transition:transform .3s, box-shadow .3s;
+  }
+  .price-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -34px rgba(11,11,15,.3);}
+  .price-card.featured{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .price-card .badge{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky-deep);background:rgba(53,197,255,.12);padding:6px 14px;border-radius:999px;margin-bottom:20px;}
+  .price-card.featured .badge{background:rgba(53,197,255,.16);color:var(--sky);}
+  .price-card h3{font-size:23px;text-transform:none;letter-spacing:0;margin-bottom:6px;}
+  .price-card .price{font-size:44px;font-weight:800;margin:18px 0 22px;display:flex;align-items:baseline;gap:8px;}
+  .price-card .price small{font-size:14px;font-weight:600;color:var(--muted);}
+  .price-card.featured .price small{color:rgba(255,255,255,.55);}
+  .price-card ul{list-style:none;padding:0;margin:0 0 28px;display:flex;flex-direction:column;gap:13px;}
+  .price-card li{display:flex;gap:10px;font-size:14.5px;line-height:1.5;color:var(--ink-soft);}
+  .price-card.featured li{color:rgba(255,255,255,.82);}
+  .price-card li svg{flex:none;margin-top:2px;}
+  .timeline-strip{
+    margin-top:36px;display:flex;align-items:center;justify-content:center;gap:14px;
+    background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:16px 28px;
+    font-weight:700;letter-spacing:.02em;font-size:15px;
+  }
+  .timeline-strip b{color:var(--sky-deep);}
+
+  /* ---------- process ---------- */
+  .process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;}
+  .process-card{padding:30px 24px;border-radius:20px;background:#fff;border:1px solid var(--line);}
+  .process-card .num{font-family:Georgia,serif;font-style:italic;font-size:34px;color:var(--sky-deep);margin-bottom:14px;}
+  .process-card h3{font-size:16.5px;text-transform:none;letter-spacing:0;margin-bottom:8px;}
+  .process-card p{font-size:13.8px;color:var(--muted);line-height:1.55;margin:0;}
+
+  /* ---------- contacts ---------- */
+  .contacts{background:var(--ink);color:#fff;position:relative;overflow:hidden;}
+  .contacts::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle, rgba(53,197,255,.22), transparent 68%);top:-180px;left:-140px;animation:float1 14s ease-in-out infinite;}
+  .contacts .section-head h2{color:#fff;}
+  .contacts .section-head p{color:rgba(255,255,255,.6);}
+  .contact-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;position:relative;}
+  @media(max-width:1100px){.contact-grid{grid-template-columns:repeat(2,1fr);}}
+  .contact-card{
+    border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:30px 26px;
+    display:flex;flex-direction:column;gap:16px;transition:all .3s;background:rgba(255,255,255,.02);
+  }
+  .contact-card:hover{border-color:var(--sky);background:rgba(53,197,255,.06);transform:translateY(-4px);}
+  .contact-card .ico{width:46px;height:46px;border-radius:14px;background:rgba(53,197,255,.14);display:flex;align-items:center;justify-content:center;color:var(--sky);}
+  .contact-card .label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.5);}
+  .contact-card .value{font-size:19px;font-weight:700;}
+
+  footer{padding:32px 0;border-top:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.45);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+  .contacts footer{max-width:var(--maxw);margin:60px auto 0;padding:32px 0 0;}
+
+  .float-cta{position:fixed;right:26px;bottom:26px;z-index:70;width:60px;height:60px;border-radius:50%;background:var(--sky);color:var(--sky-ink);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 30px -8px rgba(53,197,255,.7);animation:pulse 2.6s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{box-shadow:0 14px 30px -8px rgba(53,197,255,.7);}50%{box-shadow:0 14px 40px -4px rgba(53,197,255,.95);}}
+
+  /* ---------- extra motion ---------- */
+  .card, .price-card, .process-card, .contact-card{will-change:transform;}
+  .price-card .price{background:linear-gradient(110deg, currentColor 40%, var(--sky) 50%, currentColor 60%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;animation:shimmer 5s linear infinite;}
+  .price-card.featured .price{color:#fff;}
+  @keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-20% 0;}}
+
+  .swipe-hint{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);letter-spacing:.03em;}
+  .swipe-hint svg{animation:swipe 1.6s ease-in-out infinite;}
+  @keyframes swipe{0%,100%{transform:translateX(0);opacity:.5;}50%{transform:translateX(6px);opacity:1;}}
+
+  .carousel-controls{justify-content:space-between !important;}
+
+  .hero-visual .frame{transition:transform .15s ease-out;}
+  .hero-visual .frame2{transition:transform .15s ease-out;}
+
+  .process-card .num{transition:transform .35s ease;}
+  .process-card:hover .num{transform:translateY(-4px) scale(1.08);}
+
+  @keyframes badgeGlow{0%,100%{box-shadow:0 0 0 0 rgba(53,197,255,.35);}50%{box-shadow:0 0 0 8px rgba(53,197,255,0);}}
+  .price-card .badge{animation:badgeGlow 2.4s ease-in-out infinite;}
+
+  @media(max-width:920px){
+    nav.links{display:none;}
+    .burger{display:flex;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{margin-top:20px;height:340px;}
+    .price-grid{grid-template-columns:1fr;}
+    .process-grid{grid-template-columns:1fr 1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+  @media(max-width:560px){
+    section{padding:70px 0;}
+    .process-grid{grid-template-columns:1fr;}
+    .logo b{font-size:16px;}
+    .logo span{font-size:9.5px;}
+    .nav{padding:14px 18px;gap:10px;}
+    .nav-cta .btn-primary{padding:10px 16px;font-size:13px;}
+  }
+
+  .mobile-menu{position:fixed;inset:0;background:#fff;z-index:100;display:flex;flex-direction:column;padding:28px;transform:translateX(100%);transition:transform .35s ease;}
+  .mobile-menu.open{transform:translateX(0);}
+  .mobile-menu .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:50px;}
+  .mobile-menu a{font-size:26px;font-weight:800;text-transform:uppercase;padding:16px 0;border-bottom:1px solid var(--line);}
+  .mobile-menu .close{background:none;border:none;font-size:28px;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<div class="mobile-menu" id="mobileMenu">
+  <div class="top">
+    <span class="logo"><b>NASTYA RAISKAYA</b></span>
+    <button class="close" id="closeMenu" aria-label="Закрыть">&times;</button>
+  </div>
+  <a href="#portfolio">Портфолио</a>
+  <a href="#pricing">Цены</a>
+  <a href="#process">Как я работаю</a>
+  <a href="#contacts">Контакты</a>
+</div>
+
+<header>
+  <div class="nav">
+    <a href="#top" class="logo">
+      <b>NASTYA RAISKAYA</b>
+      <span>web studio · сайты под ключ</span>
+    </a>
+    <nav class="links">
+      <a href="#portfolio">Портфолио</a>
+      <a href="#pricing">Цены</a>
+      <a href="#process">Как я работаю</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="https://t.me/lucky_13666" target="_blank" rel="noopener" class="btn btn-primary" style="padding:12px 22px;">Написать</a>
+      <button class="burger" id="openMenu" aria-label="Меню"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>
+      <span>✦ САЙТ ПОД КЛЮЧ ЗА 1–3 ДНЯ</span>
+      <span>✦ ЛЕНДИНГ ИЛИ ВИЗИТКА — ОТ 10 000 ₽</span>
+      <span>✦ АДАПТИВНЫЙ ДИЗАЙН НА ВСЕХ ЭКРАНАХ</span>
+      <span>✦ РЕАЛЬНЫЕ ПРОЕКТЫ В ПОРТФОЛИО</span>
+      <span>✦ САЙТ ПОД КЛЮЧ ЗА 1–3 ДНЯ</span>
+      <span>✦ ЛЕНДИНГ ИЛИ ВИЗИТКА — ОТ 10 000 ₽</span>
+      <span>✦ АДАПТИВНЫЙ ДИЗАЙН НА ВСЕХ ЭКРАНАХ</span>
+      <span>✦ РЕАЛЬНЫЕ ПРОЕКТЫ В ПОРТФОЛИО</span>
+    </span>
+  </div>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="shape shape-hex blob s1"></div>
+    <div class="shape shape-hex s2"></div>
+    <div class="shape shape-hex s3"></div>
+    <div class="wrap hero-grid">
+      <div class="reveal in">
+        <p class="eyebrow">Веб-студия Насти Райской</p>
+        <h1>Сайты,<br>которые <em>продают</em><br>ваш бизнес</h1>
+        <p class="lead">Одностраничные сайты и сайты-визитки под ключ: дизайн, тексты, адаптация под телефон и публикация — беру всё на себя. От заявки до готового сайта — 1–3 дня.</p>
+        <div class="hero-ctas">
+          <a href="https://t.me/lucky_13666" target="_blank" rel="noopener" class="btn btn-primary">Написать в Telegram</a>
+          <a href="https://wa.me/79959180809" target="_blank" rel="noopener" class="btn btn-outline">Написать в WhatsApp</a>
+        </div>
+        <div class="trust-row">
+          <div><span class="dot-ok"></span> Срок изготовления — 1–3 дня</div>
+          <div><span class="dot-ok"></span> Цена — от 10 000 ₽</div>
+          <div><span class="dot-ok"></span> Примеры работ ниже</div>
+        </div>
+      </div>
+      <div class="hero-visual reveal in">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <img src="portfolio-2-a.jpg" alt="Пример сайта — интернет-магазин одежды">
+        </div>
+        <div class="frame frame2">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <img src="portfolio-1-a.jpg" alt="Пример сайта — студия эстетики тела">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Портфолио</p>
+        <h2>Сайты, которые я уже сделала под ключ</h2>
+        <p>Полистайте карточки стрелками или свайпом — под каждой обложкой два экрана одного сайта.</p>
+      </div>
+      <div class="carousel-controls">
+        <span class="swipe-hint">Листайте
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <div style="display:flex;gap:12px;">
+          <button class="arrow" id="prevBtn" aria-label="Назад">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button class="arrow" id="nextBtn" aria-label="Вперёд">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="carousel-wrap reveal">
+        <div class="carousel" id="carousel">
+          <article class="card">
+            <div class="win"><i></i><i></i><i></i><span class="url">beauty-studio · пример сайта</span></div>
+            <div class="shot">
+              <img src="portfolio-1-a.jpg" alt="Сайт студии эстетики тела — главный экран">
+              <img src="portfolio-1-b.jpg" alt="Сайт студии эстетики тела — комплексы услуг">
+            </div>
+            <div class="card-body">
+              <span class="tag">Сайт-визитка · beauty</span>
+              <h3>Студия эстетики тела</h3>
+              <p>Запись на процедуры, карточки комплексов услуг, отзывы и контакты в одном месте — тёмная премиальная тема с акцентным фиолетовым.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="win"><i></i><i></i><i></i><span class="url">clothing-brand · пример сайта</span></div>
+            <div class="shot">
+              <img src="portfolio-2-a.jpg" alt="Сайт интернет-магазина одежды — главный экран">
+              <img src="portfolio-2-b.jpg" alt="Сайт интернет-магазина одежды — каталог">
+            </div>
+            <div class="card-body">
+              <span class="tag">Landing · интернет-магазин</span>
+              <h3>Магазин женской одежды</h3>
+              <p>Каталог с фильтрами по размеру, карточки товаров, блок отзывов и оформление заказа в Telegram/WhatsApp без сложной корзины.</p>
+            </div>
+          </article>
+
+          <article class="card cta-card">
+            <div class="cta-inner">
+              <h3>Следующий проект —<br>возможно, ваш</h3>
+              <p>Расскажите о задаче — предложу структуру и стиль сайта под ваш бизнес.</p>
+              <a href="#contacts" class="btn btn-outline-light">Обсудить сайт</a>
+            </div>
+          </article>
+        </div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cream" id="pricing">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Услуги и цены</p>
+        <h2>Два формата — один разумный прайс</h2>
+        <p>Выбирайте формат под задачу: короткий продающий экран или сайт с несколькими блоками о вас и услугах.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price-card reveal">
+          <span class="badge">Landing</span>
+          <h3>Одностраничный сайт</h3>
+          <div class="price">10 000 ₽ <small>под ключ</small></div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="#0EA5E9" stroke-width="1.6"/><path d="M7 12l3 3 7-7" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Продающая структура на один экран прокрутки</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="#0EA5E9" stroke-width="1.6"/><path d="M7 12l3 3 7-7" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Адаптация под телефон, планшет и десктоп</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="#0EA5E9" stroke-width="1.6"/><path d="M7 12l3 3 7-7" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Кнопки заявки: Telegram, WhatsApp, звонок</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="#0EA5E9" stroke-width="1.6"/><path d="M7 12l3 3 7-7" stroke="#0EA5E9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Готовый сайт за 1–3 дня</li>
+          </ul>
+          <a href="https://t.me/lucky_13666" target="_blank" rel="noopener" class="btn btn-outline" style="width:100%;">Заказать лендинг</a>
+        </div>
+        <div class="price-card featured reveal">
+          <span class="badge">Визитка</span>
+          <h3>Сайт-визитка</h3>
+          <div class="price">10 000 ₽ <small>под ключ</small></div>
+          <ul>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="#35C5FF" stroke-width="1.6"/><path d="M7 12l3 3 7-7" stroke="#35C5FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Несколько блоков: о вас, услуги, портфолио</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="#35C5FF" stroke-width="1.6"/><path d="M7 12l3 3 7-7" stroke="#35C5FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Адаптивная вёрстка на всех экранах</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="#35C5FF" stroke-width="1.6"/><path d="M7 12l3 3 7-7" stroke="#35C5FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Блок контактов со всеми мессенджерами</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="#35C5FF" stroke-width="1.6"/><path d="M7 12l3 3 7-7" stroke="#35C5FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Готовый сайт за 1–3 дня</li>
+          </ul>
+          <a href="https://t.me/lucky_13666" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%;">Заказать визитку</a>
+        </div>
+      </div>
+      <div class="timeline-strip reveal">
+        <span>⏱</span> Срок изготовления любого сайта — <b>от 1 до 3 дней</b>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Как я работаю</p>
+        <h2>От заявки до запуска — четыре шага</h2>
+      </div>
+      <div class="process-grid">
+        <div class="process-card reveal">
+          <div class="num">01</div>
+          <h3>Обсуждаем задачу</h3>
+          <p>Пишете в Telegram или WhatsApp — уточняю, что за бизнес, какой стиль и что должен делать сайт.</p>
+        </div>
+        <div class="process-card reveal">
+          <div class="num">02</div>
+          <h3>Делаю макет</h3>
+          <p>Собираю дизайн и тексты под вашу тему, присылаю на согласование.</p>
+        </div>
+        <div class="process-card reveal">
+          <div class="num">03</div>
+          <h3>Вносим правки</h3>
+          <p>Корректируем детали, пока сайт не будет выглядеть именно так, как нужно вам.</p>
+        </div>
+        <div class="process-card reveal">
+          <div class="num">04</div>
+          <h3>Публикую сайт</h3>
+          <p>Выкладываю готовый сайт и передаю вам — можно сразу отправлять клиентам ссылку.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contacts" id="contacts">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow" style="color:var(--sky);">Контакты</p>
+        <h2>Обсудим ваш сайт?</h2>
+        <p>Напишите в любой удобный мессенджер — отвечаю быстро и сразу предлагаю формат под вашу задачу.</p>
+      </div>
+      <div class="contact-grid">
+        <a href="https://t.me/lucky_13666" target="_blank" rel="noopener" class="contact-card reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M21 4L2.5 11.3c-1 .4-1 1.9.1 2.2l4.3 1.4 1.7 5.3c.3 1 1.6 1.2 2.3.4l2.4-2.7 4.5 3.3c.9.6 2.1.1 2.3-1L22.9 5.2c.2-1.1-.9-1.9-1.9-1.2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <span class="label">Telegram</span>
+          <span class="value">Написать в чат →</span>
+        </a>
+        <a href="https://wa.me/79959180809" target="_blank" rel="noopener" class="contact-card reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M20 12a8 8 0 1 1-3.6-6.7M12 12l6-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M8 12a4 4 0 0 0 4 4 4 4 0 0 0 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+          <span class="label">WhatsApp</span>
+          <span class="value">Написать в чат →</span>
+        </a>
+        <a href="tel:+79959180809" class="contact-card reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M6 3h4l2 5-2.5 1.5a11 11 0 0 0 5 5L16 12l5 2v4a2 2 0 0 1-2 2C11 20 4 13 4 5a2 2 0 0 1 2-2z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+          <span class="label">Телефон</span>
+          <span class="value">Позвонить →</span>
+        </a>
+        <a href="mailto:lush.2017@inbox.ru" class="contact-card reveal">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <span class="label">Email</span>
+          <span class="value" style="font-size:16px;word-break:break-all;">lush.2017@inbox.ru</span>
+        </a>
+      </div>
+      <footer>
+        <span>© 2026 Настя Райская — сайты под ключ</span>
+        <span>Лендинги и сайты‑визитки · 1–3 дня · от 10 000 ₽</span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<a href="https://t.me/lucky_13666" target="_blank" rel="noopener" class="float-cta" aria-label="Написать в Telegram">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M21 4L2.5 11.3c-1 .4-1 1.9.1 2.2l4.3 1.4 1.7 5.3c.3 1 1.6 1.2 2.3.4l2.4-2.7 4.5 3.3c.9.6 2.1.1 2.3-1L22.9 5.2c.2-1.1-.9-1.9-1.9-1.2z" fill="currentColor"/></svg>
+</a>
+
+<script>
+  // reveal on scroll
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // mobile menu
+  const menu = document.getElementById('mobileMenu');
+  document.getElementById('openMenu').addEventListener('click',()=>menu.classList.add('open'));
+  document.getElementById('closeMenu').addEventListener('click',()=>menu.classList.remove('open'));
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+
+  // carousel
+  const carousel = document.getElementById('carousel');
+  const cards = carousel.querySelectorAll('.card');
+  const dotsWrap = document.getElementById('dots');
+  cards.forEach((_,i)=>{
+    const d = document.createElement('span');
+    if(i===0) d.classList.add('active');
+    d.addEventListener('click',()=> cards[i].scrollIntoView({behavior:'smooth', inline:'start', block:'nearest'}));
+    dotsWrap.appendChild(d);
+  });
+  function cardStep(){ return cards[0].getBoundingClientRect().width + 28; }
+  document.getElementById('nextBtn').addEventListener('click',()=> carousel.scrollBy({left:cardStep(), behavior:'smooth'}));
+  document.getElementById('prevBtn').addEventListener('click',()=> carousel.scrollBy({left:-cardStep(), behavior:'smooth'}));
+
+  let scrollTimeout;
+  carousel.addEventListener('scroll',()=>{
+    clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(()=>{
+      let idx = Math.round(carousel.scrollLeft / cardStep());
+      idx = Math.max(0, Math.min(idx, cards.length-1));
+      [...dotsWrap.children].forEach((d,i)=>d.classList.toggle('active', i===idx));
+    },80);
+  });
+
+  // drag to scroll (mouse)
+  let isDown=false, startX, scrollStart;
+  carousel.addEventListener('mousedown',(e)=>{
+    isDown=true; carousel.classList.add('dragging');
+    startX = e.pageX; scrollStart = carousel.scrollLeft;
+  });
+  window.addEventListener('mouseup',()=>{ isDown=false; carousel.classList.remove('dragging'); });
+  carousel.addEventListener('mouseleave',()=>{ isDown=false; carousel.classList.remove('dragging'); });
+  carousel.addEventListener('mousemove',(e)=>{
+    if(!isDown) return;
+    e.preventDefault();
+    carousel.scrollLeft = scrollStart - (e.pageX - startX);
+  });
+
+  // header shrink shadow on scroll
+  const header = document.querySelector('header');
+  window.addEventListener('scroll',()=>{
+    header.style.boxShadow = window.scrollY>10 ? '0 8px 24px -18px rgba(0,0,0,.35)' : 'none';
+  });
+
+  // mouse parallax on hero visual + floating shapes
+  const heroSection = document.querySelector('.hero');
+  const frame1 = document.querySelector('.hero-visual .frame:not(.frame2)');
+  const frame2 = document.querySelector('.hero-visual .frame2');
+  const shapes = document.querySelectorAll('.hero .shape');
+  if(heroSection){
+    heroSection.addEventListener('mousemove',(e)=>{
+      const r = heroSection.getBoundingClientRect();
+      const px = (e.clientX - r.left)/r.width - .5;
+      const py = (e.clientY - r.top)/r.height - .5;
+      if(frame1) frame1.style.transform = `rotate(2.2deg) translate(${px*14}px, ${py*10}px)`;
+      if(frame2) frame2.style.transform = `rotate(-6deg) translate(${px*-20}px, ${py*-14}px)`;
+      shapes.forEach((s,i)=>{
+        const depth = (i+1)*8;
+        s.style.transform = `translate(${px*depth}px, ${py*depth}px)`;
+      });
+    });
+    heroSection.addEventListener('mouseleave',()=>{
+      if(frame1) frame1.style.transform = 'rotate(2.2deg)';
+      if(frame2) frame2.style.transform = 'rotate(-6deg)';
+      shapes.forEach(s=> s.style.transform = '');
+    });
+  }
+
+  // 3d tilt on portfolio + price cards
+  function addTilt(el, maxTilt){
+    el.addEventListener('mousemove',(e)=>{
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left)/r.width - .5;
+      const py = (e.clientY - r.top)/r.height - .5;
+      el.style.transform = `perspective(800px) rotateX(${-py*maxTilt}deg) rotateY(${px*maxTilt}deg) translateY(-6px)`;
+    });
+    el.addEventListener('mouseleave',()=>{ el.style.transform=''; });
+  }
+  document.querySelectorAll('.card:not(.cta-card)').forEach(el=>addTilt(el,5));
+  document.querySelectorAll('.price-card').forEach(el=>addTilt(el,3));
+
+  // stagger reveal delay within grids
+  [document.querySelectorAll('.process-grid .process-card'),
+   document.querySelectorAll('.contact-grid .contact-card'),
+   document.querySelectorAll('.price-grid .price-card')].forEach(list=>{
+    list.forEach((el,i)=>{ el.style.transitionDelay = (i*0.1)+'s'; });
+  });
+</script>
+</body>
+</html>
