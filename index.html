@@ -88,8 +88,16 @@
 
   /* ---------- hero ---------- */
   .hero{position:relative;padding:96px 0 84px;overflow:hidden;background:
-      radial-gradient(ellipse 60% 50% at 82% 8%, rgba(53,197,255,.16), transparent 60%),
+      linear-gradient(180deg, transparent 76%, rgba(255,255,255,.94) 90%),
+      linear-gradient(90deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.78) 38%, rgba(255,255,255,.2) 62%, rgba(255,255,255,0) 78%),
+      url('hero-bg.jpg') center 30%/cover no-repeat,
       #fff;}
+  @media(max-width:860px){
+    .hero{background:
+      linear-gradient(180deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.88) 55%, rgba(255,255,255,.72) 100%),
+      url('hero-bg.jpg') center 22%/cover no-repeat,
+      #fff;}
+  }
   .shape{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none;}
   .shape-hex{
     width:120px;height:104px;border:2px solid rgba(53,197,255,.55);border-radius:26px;
@@ -339,9 +347,6 @@
 
 <main id="top">
   <section class="hero">
-    <div class="shape shape-hex blob s1"></div>
-    <div class="shape shape-hex s2"></div>
-    <div class="shape shape-hex s3"></div>
     <div class="wrap hero-grid">
       <div class="reveal in">
         <p class="eyebrow">Веб-студия Насти Райской</p>
@@ -357,16 +362,7 @@
           <div><span class="dot-ok"></span> Примеры работ ниже</div>
         </div>
       </div>
-      <div class="hero-visual reveal in">
-        <div class="frame">
-          <div class="bar"><i></i><i></i><i></i></div>
-          <img src="portfolio-2-a.jpg" alt="Пример сайта — интернет-магазин одежды">
-        </div>
-        <div class="frame frame2">
-          <div class="bar"><i></i><i></i><i></i></div>
-          <img src="portfolio-1-a.jpg" alt="Пример сайта — студия эстетики тела">
-        </div>
-      </div>
+      <div class="hero-visual reveal in" aria-hidden="true"></div>
     </div>
   </section>
 
