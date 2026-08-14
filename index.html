@@ -143,8 +143,22 @@
 
   /* ---------- full-bleed showcase ---------- */
   .showcase{padding:0;overflow:hidden;line-height:0;}
+  .showcase-inner{position:relative;}
   .showcase img{width:100%;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1);}
   .showcase:hover img{transform:scale(1.015);}
+  .showcase-text{position:absolute;inset:0;display:flex;align-items:center;padding:0 6% 0 7%;pointer-events:none;
+    background:linear-gradient(90deg, rgba(255,255,255,.6) 0%, rgba(255,255,255,.4) 38%, rgba(255,255,255,.1) 60%, transparent 76%);}
+  .showcase-caption{font-size:clamp(28px,4.6vw,58px);line-height:1.08;text-transform:uppercase;color:var(--ink);text-shadow:0 2px 30px rgba(255,255,255,.25);}
+  .showcase-caption em{font-style:normal;color:var(--sky-deep);background:linear-gradient(180deg,transparent 62%, rgba(53,197,255,.35) 62%);padding:0 2px;display:inline-block;transform-origin:center;}
+  .showcase-text.in-view .showcase-caption em{animation:emPulse 2.6s ease-in-out 1.6s infinite;}
+  .showcase-caption .kchar{display:inline-block;opacity:0;transform:translateY(.5em) scale(.5);}
+  .showcase-text.in-view .showcase-caption .kchar{animation:letterIn .55s cubic-bezier(.2,.8,.2,1) both;}
+  @media(max-width:760px){
+    .showcase-inner{min-height:78vw;}
+    .showcase img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center;}
+    .showcase-text{padding:0 7%;}
+    .showcase-caption{font-size:clamp(20px,6.4vw,32px);line-height:1.14;}
+  }
 
   /* ---------- section shells ---------- */
   section{padding:104px 0;}
@@ -373,7 +387,12 @@
   </section>
 
   <section class="showcase">
-    <img class="reveal" src="showcase.jpg" alt="Дизайн, который выделяет вас среди конкурентов">
+    <div class="showcase-inner">
+      <img class="reveal" src="showcase.jpg" alt="Дизайн, который выделяет вас среди конкурентов">
+      <div class="showcase-text">
+        <h2 class="showcase-caption">Дизайн,<br>который<br><em>выделяет вас</em><br>среди<br>конкурентов</h2>
+      </div>
+    </div>
   </section>
 
   <section id="portfolio">
@@ -606,6 +625,17 @@
     heroH1.querySelectorAll('.kchar').forEach((el,i)=>{ el.style.animationDelay = (i*0.028)+'s'; });
   }
   document.querySelectorAll('.section-head h2').forEach(h2=>splitKinetic(h2));
+
+  const showcaseCaption = document.querySelector('.showcase-caption');
+  const showcaseText = document.querySelector('.showcase-text');
+  if(showcaseCaption && showcaseText){
+    splitKinetic(showcaseCaption);
+    showcaseCaption.querySelectorAll('.kchar').forEach((el,i)=>{ el.style.animationDelay = (i*0.028)+'s'; });
+    const showcaseIo = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ showcaseText.classList.add('in-view'); showcaseIo.unobserve(e.target); } });
+    },{threshold:.35});
+    showcaseIo.observe(showcaseText);
+  }
 
   // reveal on scroll
   const io = new IntersectionObserver((entries)=>{
